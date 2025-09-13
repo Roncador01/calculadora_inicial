@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora para Cashea version 1.0 - BMD</title>
+<link href="https://fonts.googleapis.com/css2?family=Harabara+Mais+Demo&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        background-color: #00c04b;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 10px;
+    }
+    .container {
+        background-color: #ffffffcc;
+        padding: 30px 25px;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+        text-align: center;
+        max-width: 400px;
+        width: 100%;
+    }
+    h1.app-title {
+        font-family: 'Harabara Mais Demo', sans-serif;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+        font-size: 22px;
+    }
+    .input-group {
+        margin-bottom: 15px;
+        text-align: left;
+    }
+    label {
+        display: block;
+        margin-bottom: 5px;
+    }
+    input, select {
+        width: 100%;
+        padding: 10px;
+        font-size: 16px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+    button {
+        padding: 12px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        border: none;
+        border-radius: 8px;
+        background-color: #007a3d;
+        color: white;
+        cursor: pointer;
+        margin-top: 10px;
+        width: 100%;
+    }
+    button:hover {
+        background-color: #005f2d;
+    }
+    .result {
+        margin-top: 20px;
+        padding: 15px;
+        background-color: #ffffffdd;
+        border-radius: 8px;
+        font-size: 18px;
+        text-align: left;
+    }
+    .result-title {
+        font-family: 'Harabara Mais Demo', sans-serif;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+    img.logo {
+        width: 120px;
+        display: block;
+        margin: 0 auto 15px;
+    }
+    @media screen and (max-width: 480px) {
+        .container {
+            padding: 20px 15px;
+        }
+        h1.app-title {
+            font-size: 20px;
+        }
+        .result {
+            font-size: 16px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Logo desde URL -->
+    <img src="https://http2.mlstatic.com/D_NQ_NP_685791-MLA74976046929_032024-G.webp" alt="Logo Cashea" class="logo">
+
+    <h1 class="app-title">Calculadora para Cashea version 1.0 - BMD</h1>
+
+    <div class="input-group">
+        <label>Precio del Producto:</label>
+        <input type="number" id="precio" min="0">
+    </div>
+
+    <div class="input-group">
+        <label>Nivel:</label>
+        <select id="nivel">
+            <option value="1" data-percent="60">Nivel 1 - 60%</option>
+            <option value="2" data-percent="50">Nivel 2 - 50%</option>
+            <option value="3" data-percent="40">Nivel 3 - 40%</option>
+            <option value="4" data-percent="30">Nivel 4 - 30%</option>
+            <option value="5" data-percent="20">Nivel 5 - 20%</option>
+            <option value="6" data-percent="20">Nivel 6 - 20%</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Crédito Disponible:</label>
+        <input type="number" id="credito" min="0">
+    </div>
+
+    <div class="input-group">
+        <label>Número de Cuotas:</label>
+        <input type="number" id="cuotas" min="1">
+    </div>
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div class="result" id="resultados">
+        <!-- Resultados aparecerán aquí -->
+    </div>
+</div>
+
+<script>
+function calcular() {
+    let precio = parseFloat(document.getElementById("precio").value);
+    let nivelSelect = document.getElementById("nivel");
+    let nivel = parseInt(nivelSelect.value);
+    let inicialPercent = parseFloat(nivelSelect.options[nivelSelect.selectedIndex].getAttribute("data-percent"));
+    let credito = parseFloat(document.getElementById("credito").value);
+    let cuotas = parseInt(document.getElementById("cuotas").value);
+
+    if(isNaN(precio) || isNaN(nivel) || isNaN(credito) || isNaN(cuotas) ||
+       precio <= 0 || nivel < 1 || nivel > 6 || credito < 0 || cuotas <= 0){
+        alert("Por favor ingrese valores válidos.");
+        return;
+    }
+
+    let inicialTeorica = precio * (inicialPercent / 100);
+    let inicialReal = Math.min(inicialTeorica, credito);
+
+    let financiacionReal = Math.min(credito, precio - inicialReal);
+
+    let montoCuota = financiacionReal / cuotas;
+
+    document.getElementById("resultados").innerHTML = `
+        <div class="result-title">Resultados</div>
+        <strong>Inicial Real:</strong> $${inicialReal.toFixed(2)}<br>
+        <strong>Monto de cada cuota:</strong> $${montoCuota.toFixed(2)}
+    `;
+}
+</script>
+
+</body>
+</html>
